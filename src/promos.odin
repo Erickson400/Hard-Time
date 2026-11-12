@@ -1945,12 +1945,16 @@ DisplayPromo :: proc() {
 			Outline(fmt.tprint("ATTENTION! ", charName[gamFatality[slot]]), i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("has been found dead!", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 350 && promoTim < 650 && (gamFatality[slot] == 0 || charAttacker[gamFatality[slot]] == 0 || charWitness[charAttacker[gamFatality[slot]]] == 0) {
+		if promoTim > 350 && promoTim < 650 && (gamFatality[slot] == 0 \
+		|| charAttacker[gamFatality[slot]] == 0 \
+		|| charWitness[charAttacker[gamFatality[slot]]] == 0) {
 			Speak(cyc, 2)
 			Outline("Unfortunately, no witnesses have come forward", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("to shed light on the circumstances of his death...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 350 && promoTim < 650 && gamFatality[slot] > 0 && charAttacker[gamFatality[slot]] > 0 && charWitness[charAttacker[gamFatality[slot]]] > 0 {
+		if promoTim > 350 && promoTim < 650 \
+		&& gamFatality[slot] > 0 && charAttacker[gamFatality[slot]] > 0 \
+		&& charWitness[charAttacker[gamFatality[slot]]] > 0 {
 			Speak(cyc, 2)
 			Outline("His untimely death is thought to be related", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline(fmt.tprint("to a dispute with ", charName[charAttacker[gamFatality[slot]]], "..."), i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)

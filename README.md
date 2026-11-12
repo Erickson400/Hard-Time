@@ -10,7 +10,9 @@ The project has phases.
 2. **(Current)** Phase #2 is to re-create the Blitz3D API with SDL3 and make it run.
 3. Phase #3 is to refactor the code and rewrite it to be shorter and optimized for quality of life changes.
 
-### Source Translation Status: Complete
+### AI Use
+Copilot and Antigravity were used to help with the first translation pass. Then a second or third manual read was done line by line by a human to confirm the code is accurate. The Accuracy column is how confident I am that the code is functionaly accurate to the original.
+
 | Script name     | Last time checked | Accuracy | BB Line Count |
 |-----------------|-------------------|----------|---------------|
 | Text.bb         | Feb 13, 2026      | 10/10    | 460           |
@@ -32,6 +34,4 @@ The project has phases.
 | Credits.bb      | Apr 16, 2026      | 10/10    | 752           |
 | Gameplay.bb     | Apr 20, 2026      | 10/10    | 899           |
 
-Copilot and Antigravity were used to help with the first translation pass. Then a second or third manual read was done line by line to confirm the code is accurate. The Accuracy column is how confident I am that the code is functionaly accurate to the original.
-
-I'm not re-reading Promos.bb's 4.8k lines of code to make it 10/10 accurate, at least for now.
+No AI code was used for the BlitzBasic3D package. Nor for any assets.
