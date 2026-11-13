@@ -2175,8 +2175,8 @@ DisplayPromo :: proc() {
 				ChangeRelationship(pChar[cyc], pChar[v], 1)
 				promoEffect = 1
 			}
-			Outline("Welcome to the family, brother! Discovering", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
-			Outline("your roots is the first step to growing strong...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
+			Outline("Welcome to the family, brother! If we put our heads", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
+			Outline("together, we'll have dominion over the animals...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
 		if promoStage == 3 && promoTim > 325 && promoTim < 625 {
 			Speak(cyc, 1)
@@ -2185,8 +2185,8 @@ DisplayPromo :: proc() {
 				AngerGang(pChar[v], charGang[pChar[cyc]])
 				promoEffect = 1
 			}
-			Outline("You're either with us or against us! If you're", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
-			Outline("not part of the solution, you're the problem...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
+			Outline("If you're not intelligent enough to see sense,", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
+			Outline("we can't use your worthless brain anyway!", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
 		if promoStage >= 2 && promoTim > 625 && promoTim < 9975 {
 			promoTim = 9975
