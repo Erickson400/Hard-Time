@@ -2567,6 +2567,13 @@ DisplayPromo :: proc() {
 			promoVariable = pWeapon[v]
 			promoCash = bb.RndI(weapValue[weapType[promoVariable]] / 2, weapValue[weapType[promoVariable]] + (weapValue[weapType[promoVariable]] / 2))
 		}
+		if promoStage == 0 && promoTim > 25 && promoTim < 325 {
+			Speak(cyc, 2)
+			lower_name := strings.to_lower(weapName[weapType[promoVariable]], context.temp_allocator)
+			figure := GetFigure(promoCash, context.temp_allocator)
+			Outline(fmt.tprint("Hey, ", charName[pChar[v]], ", i need that ", lower_name, "!"), i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
+			Outline(fmt.tprint("Would you be willing to sell it for $", figure, "?"), i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
+		}
 		if promoStage == 0 && promoTim > 325 do camFoc = v
 		if promoStage == 0 && promoTim > 350 {
 			promoStage = 1
@@ -2849,7 +2856,7 @@ DisplayPromo :: proc() {
 			if promoEffect == 0 {
 				charReputation[pChar[v]] += 1
 				if charAngerTim[pChar[cyc]][pChar[v]] < 100 do charAngerTim[pChar[cyc]][pChar[v]] = 100
-				promoEffect = 1
+				ChangeRelationship(pChar[cyc], pChar[v], -1)
 				pAgenda[cyc] = 1
 				pFollowFoc[cyc] = v
 				randy := bb.RndI(0, 5)

@@ -34,4 +34,6 @@ Copilot and Antigravity were used to help with the first translation pass. Then 
 | Credits.bb      | Apr 16, 2026      | 10/10    | 752           |
 | Gameplay.bb     | Apr 20, 2026      | 10/10    | 899           |
 
+AI was used to aid with the wording of the custom LICENSE.
+
 No AI code was used for the BlitzBasic3D package. Nor for any assets.
