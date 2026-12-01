@@ -3255,7 +3255,7 @@ DisplayPromo :: proc() {
 			Outline("Whoa, i think i've gained some weight!", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("I certainly feel a lot more powerful...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 325 && promoTim < 9975 do promoTim = 9975 //; promoUsed[gamPromo] = 1
+		if promoTim > 325 && promoTim < 9975 do promoTim = 9975
 	}
 	// 63. WRONG NUMBER
 	if gamPromo == 63 {
@@ -3720,10 +3720,7 @@ DisplayPromo :: proc() {
 			Outline(fmt.tprint("Time's up, ", CellName(pChar[v], context.temp_allocator), "! I have to get back to work,"), i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("so don't step out of line from now on...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975
-			// promoUsed[gamPromo] = 1
-		}
+		if promoTim > 325 && promoTim < 9975 do promoTim = 9975
 	}
 	// 76. TIME UP ON PROTECTION
 	if gamPromo == 76 {
@@ -3736,10 +3733,7 @@ DisplayPromo :: proc() {
 			Outline(fmt.tprint("I've got to go now, ", charName[pChar[v]], ", but"), i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("maybe we'll do business again some time...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975
-			// promoUsed[gamPromo] = 1
-		}
+		if promoTim > 325 && promoTim < 9975 do promoTim = 9975
 	}
 	// 77. FRIEND COMES TO AID
 	if gamPromo == 77 {
