@@ -4546,10 +4546,7 @@ DisplayPromo :: proc() {
 			Outline(fmt.tprint("Hi, ", charName[pChar[v]], ", my name is ", charName[pChar[cyc]], "."), i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("I'm new here, but i hope we can be friends!", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975
-			// promoUsed[gamPromo] = 1
-		}
+		if promoTim > 325 && promoTim < 9975 do promoTim = 9975
 	}
 	// 201. HOSTILE NEW ARRIVAL
 	if gamPromo == 201 {
@@ -4563,10 +4560,7 @@ DisplayPromo :: proc() {
 			Outline("Hey, there's a new king in town and his name", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline(fmt.tprint("is ", charName[pChar[cyc]], "! Watch your step around me..."), i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975
-			// promoUsed[gamPromo] = 1
-		}
+		if promoTim > 325 && promoTim < 9975 do promoTim = 9975
 	}
 	// 202. FRIENDLY ROOM-MATE
 	if gamPromo == 202 {
@@ -4580,10 +4574,7 @@ DisplayPromo :: proc() {
 			Outline("Well, it looks like we're sharing this cell!", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("Don't worry, i'm sure we'll get along fine...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975
-			// promoUsed[gamPromo] = 1
-		}
+		if promoTim > 325 && promoTim < 9975 do promoTim = 9975
 	}
 	// 203. NEUTRAL ROOM-MATE
 	if gamPromo == 203 {
@@ -4592,10 +4583,7 @@ DisplayPromo :: proc() {
 			Outline("So i guess i've got to share this cell with you?", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("Just stay out of my way and we'll be alright...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975
-			// promoUsed[gamPromo] = 1
-		}
+		if promoTim > 325 && promoTim < 9975 do promoTim = 9975
 	}
 	// 204. HOSTILE ROOM-MATE
 	if gamPromo == 204 {
@@ -4609,10 +4597,7 @@ DisplayPromo :: proc() {
 			Outline("Damn, i can't believe i have to share a cell!", i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("You better stay in the corner and shut up...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
-		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975
-			// promoUsed[gamPromo] = 1
-		}
+		if promoTim > 325 && promoTim < 9975 do promoTim = 9975
 	}
 	// 205. NEW CELL
 	if gamPromo == 205 {
@@ -4664,8 +4649,8 @@ DisplayPromo :: proc() {
 	if gamPromo == 207 {
 		if promoEffect == 0 {
 			ProduceSound(bb.FindChild(world, "Tanoy01"), sTanoy, 22050, 1)
-			for char in 1 ..= no_chars {
-				charHappiness[char] = charHappiness[char] / 2
+			for char in 1..=no_chars {
+				charHappiness[char] /= 2
 			}
 			promoEffect = 1
 		}
@@ -4717,7 +4702,7 @@ DisplayPromo :: proc() {
 				ChangeRelationship(pChar[cyc], pChar[v], -1)
 				promoEffect = 1
 			}
-			for count in 1 ..=no_plays {
+			for count in 1..=no_plays {
 				if charRole[pChar[count]] == 0 && pChar[count] != gamChar[slot] {
 					pSubX[count] = 9999
 					pSubZ[count] = 9999
@@ -5072,8 +5057,8 @@ DisplayPromo :: proc() {
 			if promoEffect == 0 {
 				charHappiness[pChar[v]] -= 5
 				charReputation[pChar[v]] += 1
-				for char in 1 ..= no_chars {
-					for count in 1 ..= no_chars {
+				for char in 1..=no_chars {
+					for count in 1..=no_chars {
 						if (charGang[char] == charGang[pChar[cyc]] \
 						&& charGang[count] == charGang[pChar[v]]) \
 						|| (charGang[count] == charGang[pChar[cyc]] \
@@ -5473,7 +5458,8 @@ DisplayPromo :: proc() {
 			Outline("Guys like us should stick together!", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
 		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975; promoUsed[gamPromo] = 1
+			promoTim = 9975
+			promoUsed[gamPromo] = 1
 		}
 	}
 	// 244. WARDEN APPEALS TO YOUR INTELLIGENCE
@@ -5493,7 +5479,9 @@ DisplayPromo :: proc() {
 		}
 		if promoStage == 0 && promoTim > 650 do camFoc = v
 		if promoStage == 0 && promoTim > 675 {
-			promoStage = 1; foc = 1; keytim = 20
+			promoStage = 1
+			foc = 1
+			keytim = 20
 		}
 		// responses
 		if promoStage == 2 && promoTim > 325 && promoTim < 625 {
@@ -5585,7 +5573,8 @@ DisplayPromo :: proc() {
 		if promoTim > 25 && promoTim < 325 {
 			Speak(cyc, 3)
 			if promoEffect == 0 {
-				charSentence[pChar[v]] -= 1; statTim[6] = 100
+				charSentence[pChar[v]] -= 1
+				statTim[6] = 100
 				charHappiness[pChar[v]] += 10
 				charReputation[pChar[v]] -= 1
 				promoEffect = 1
@@ -5594,7 +5583,8 @@ DisplayPromo :: proc() {
 			Outline("have time taken off for good behaviour...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
 		if promoTim > 325 && promoTim < 9975 {
-			promoTim = 9975; promoUsed[gamPromo] = 1
+			promoTim = 9975
+			promoUsed[gamPromo] = 1
 		}
 	}
 	// 247. DEATH SENTENCE WHEN TOO LONG
@@ -5610,7 +5600,7 @@ DisplayPromo :: proc() {
 			if promoEffect == 0 {
 				charHappiness[pChar[v]] /= 2
 				charReputation[pChar[v]] += 1
-				for char in 1 ..= no_chars {
+				for char in 1..=no_chars {
 					if charRole[char] == 1 {
 						ChangeRelationship(char, pChar[v], -1)
 						charAngerTim[char][pChar[v]] = 100000
@@ -5724,7 +5714,7 @@ DisplayPromo :: proc() {
 				gamMoney[slot] -= promoCash
 				pInjured[v] = 0
 				charInjured[pChar[v]] = 0
-				for limb in 1 ..=40 {
+				for limb in 1..=40 {
 					if charScar[pChar[v]][limb] >= 5 {
 						charScar[pChar[v]][limb] = 0
 						pOldScar[v][limb] = -1
@@ -5771,16 +5761,20 @@ DisplayPromo :: proc() {
 				charCrime[promoVariable] = bb.RndI(1, 15)
 				charSentence[promoVariable] = bb.RndI(5, 30)
 				AssignCell(promoVariable)
-				if charCell[promoVariable] == charCell[gamChar[slot]] && charBlock[promoVariable] == charBlock[gamChar[slot]] {
+				if charCell[promoVariable] == charCell[gamChar[slot]] \
+				&& charBlock[promoVariable] == charBlock[gamChar[slot]] {
 					randy := bb.RndI(0, 2)
 					if randy == 1 || (randy == 0 && charReputation[promoVariable] < charReputation[gamChar[slot]]) do charPromo[promoVariable][gamChar[slot]] = bb.RndI(202, 203)
 					if randy == 2 || (randy == 0 && charReputation[promoVariable] >= charReputation[gamChar[slot]]) do charPromo[promoVariable][gamChar[slot]] = bb.RndI(203, 204)
 				}
-				for v2 in 1 ..=no_plays {
+				// Renamed to v2 to prevent shadowing
+				for v2 in 1..=no_plays {
 					if pChar[v2] == promoVariable do ApplyCostume(v2)
 				}
+				temp_char_name := strings.clone(charName[promoVariable], context.temp_allocator)
 				delete(charName[promoVariable])
-				charName[promoVariable] = strings.clone(fmt.tprint(textFirstName[bb.RndI(0, 65)], charName[promoVariable][6:]))
+				// This string slicing looks sus.
+				charName[promoVariable] = strings.clone(fmt.tprint(textFirstName[bb.RndI(0, 65)], temp_char_name[6:]))
 				promoEffect = 1
 			}
 			Outline(fmt.tprint("He will now be known as ", charName[promoVariable]), i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
