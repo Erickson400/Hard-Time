@@ -5,7 +5,7 @@ def release_build():
     pass
 
 def debug_build():
-    exec_result = subp.run(["odin", "build", "./src", "-o:none", "-debug", "-vet", "-vet-tabs", "-strict-style"])
+    exec_result = subp.run(["odin", "build", "./src", "-out:hard-time", "-o:none", "-debug", "-vet", "-vet-tabs", "-strict-style"])
     if exec_result.returncode != 0:
         print(f"\n^ BUILD ERROR ^\n")
         print(exec_result.stdout, exec_result.stderr)

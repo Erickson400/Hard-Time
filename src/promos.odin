@@ -5934,6 +5934,7 @@ DisplayPromo :: proc() {
 				charReputation[pChar[v]] -= 1
 				promoEffect = 1
 			}
+			// Dialogue typo
 			Outline(fmt.tprint("Hey, ", charName[pChar[v]], ", you look a mess!"), i32(rX(400)), i32(rY(520)), 30, 30, 30, 250, 250, 250)
 			Outline("Go and clean yourself up in the Bathroom...", i32(rX(400)), i32(rY(560)), 30, 30, 30, 250, 250, 250)
 		}
@@ -6085,7 +6086,7 @@ DisplayPromo :: proc() {
 	if gamPromo == 261 {
 		if promoTim < 25 {
 			promoCash = bb.RndI(5, 25)
-			promoCash = promoCash * 10
+			promoCash *= 10
 		}
 		if promoTim > 25 && promoTim < 325 {
 			Speak(cyc, 3)
@@ -6254,9 +6255,6 @@ DisplayPromo :: proc() {
 		if cyc > 0 {
 			if pChar[cyc] == gamChar[slot] do Speak(cyc, mood)
 		}
-		if cyc > 0 {
-			if pChar[cyc] == gamChar[slot] do Speak(cyc, mood)
-		}
 		if v > 0 {
 			if pChar[v] == gamChar[slot] do Speak(v, mood)
 		}
@@ -6265,8 +6263,11 @@ DisplayPromo :: proc() {
 	}
 	// take photo
 	if camFoc > 0 && camFoc == oldFoc {
-		if charSnapped[pChar[camFoc]] == 0 && pSpeaking[camFoc] > 0 && pGrappler[camFoc] == 0 && AttackViable(camFoc) != 3 {
-			if cast(bool)ReachedCord(camX, camZ, camTX, camTZ, 5) && cast(bool)ReachedCord(camPivX, camPivZ, camPivTX, camPivTZ, 5) {
+		if charSnapped[pChar[camFoc]] == 0 \
+		&& pSpeaking[camFoc] > 0 && pGrappler[camFoc] == 0 \
+		&& AttackViable(camFoc) != 3 {
+			if cast(bool)ReachedCord(camX, camZ, camTX, camTZ, 5) \
+			&& cast(bool)ReachedCord(camPivX, camPivZ, camPivTX, camPivTZ, 5) {
 				TakePhoto(pChar[camFoc])
 			}
 		}
@@ -6293,6 +6294,9 @@ DisplayPromo :: proc() {
 	mem.end_arena_temp_memory(checkpoint)
 }
 
+//-----------------------------------------------------------------
+//////////////////////// RELATED FUNCTIONS ////////////////////////
+//-----------------------------------------------------------------
 
 TriggerPromo :: proc(cyc, v, promo: i32) {
 	camFoc = cyc
