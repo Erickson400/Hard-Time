@@ -6320,7 +6320,6 @@ TriggerPromo :: proc(cyc, v, promo: i32) {
 }
 
 
-// Remove specific promo
 RemovePromo :: proc(promo: i32) {
 	for char in 1..=no_chars {
 		if charPromo[char][gamChar[slot]] == promo {
@@ -6330,7 +6329,6 @@ RemovePromo :: proc(promo: i32) {
 }
 
 
-// Remove unused promos
 RevisePromos :: proc() {
 	for cyc in 1..=no_plays {
 		for v in 1..=no_plays {
@@ -6421,12 +6419,8 @@ TakePhoto :: proc(char: i32) {
 		photoX = 365
 		photoY = 280
 	}
-	if bb.GraphicsHeight() > 600 {
-		photoY -= 10
-	}
-	if bb.GraphicsHeight() > 768 {
-		photoY -= 20
-	}
+	if bb.GraphicsHeight() > 600 do photoY -= 10
+	if bb.GraphicsHeight() > 768 do photoY -= 20
 	bb.GrabImage(charPhoto[char], i32(rX(photoX)), i32(rY(photoY)))
 	bb.ResizeImage(charPhoto[char], 150, 100)
 	bb.MaskImage(charPhoto[char], 255, 0, 255)
@@ -6452,15 +6446,11 @@ ChangeRelationship :: proc(cyc, v, relation: i32) {
 	}
 }
 
-
+@(private="file")
 DamageRelationship :: proc(cyc, v, effect: i32) {
 	charRelation[cyc][v] += effect
-	if charRelation[cyc][v] > 1 {
-		charRelation[cyc][v] = 1
-	}
-	if charRelation[cyc][v] < -1 {
-		charRelation[cyc][v] = -1
-	}
+	if charRelation[cyc][v] > 1 do charRelation[cyc][v] = 1
+	if charRelation[cyc][v] < -1 do charRelation[cyc][v] = -1
 	charRelation[v][cyc] = charRelation[cyc][v]
 	if effect > 0 {
 		charAngerTim[cyc][v] = 0
@@ -6470,6 +6460,7 @@ DamageRelationship :: proc(cyc, v, effect: i32) {
 
 
 ChangeGang :: proc(char, gang: i32) {
+ 	// anger existing gang
 	if charGang[char] > 0 && charGang[char] != gang && charGang[char] != 6 {
 		AngerGang(char, charGang[char])
 		for v in 1..=no_chars {
@@ -6485,14 +6476,14 @@ ChangeGang :: proc(char, gang: i32) {
 	if screen == 50 && go == 0 {
 		for v in 1..=no_plays {
 			if pChar[v] == char do ApplyCostume(v)
+   			// risk being arrested
 			if char == gamChar[slot] && charGang[char] > 0 \
 			&& charRole[pChar[v]] == 1 && Friendly(v, gamPlayer[slot]) == 0 \
 			&& charBribeTim[pChar[v]] == 0 && AttackViable(v) >= 1 \
 			&& AttackViable(v) <= 2 && pDazed[v] == 0 \
 			&& cast(bool)InProximity(v, gamPlayer[slot], 50) {
 				if cast(bool)InLine(v, p[gamPlayer[slot]], 60) {
-					randy := bb.RndI(0, 5)
-					if randy == 0 && gamWarrant[slot] < 2 {
+					if bb.RndI(0, 5) == 0 && gamWarrant[slot] < 2 {
 						gamWarrant[slot] = 2
 					}
 				}
@@ -6501,7 +6492,7 @@ ChangeGang :: proc(char, gang: i32) {
 	}
 }
 
-
+@(private="file")
 AngerGang :: proc(char, gang: i32) {
 	for v in 1..=no_chars {
 		if charGang[v] == gang && gang != 6 {
@@ -6513,7 +6504,7 @@ AngerGang :: proc(char, gang: i32) {
 	}
 }
 
-
+@(private="file")
 SuperiorDice :: proc(cyc, v: i32) -> i32 {
 	repper := (charReputation[pChar[v]] / 10) - (charReputation[pChar[cyc]] / 10)
 	if repper < 1 do repper = 1
@@ -6525,6 +6516,7 @@ SuperiorDice :: proc(cyc, v: i32) -> i32 {
 }
 
 
+@(private="file")
 InferiorDice :: proc(cyc, v: i32) -> i32 {
 	repper := 5 - ((charReputation[pChar[v]] / 10) - (charReputation[pChar[cyc]] / 10))
 	if repper < 1 do repper = 1

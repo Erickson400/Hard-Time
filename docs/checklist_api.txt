@@ -81,14 +81,14 @@ audio.odin
 
 
 Graphics:
-- Cls --- Function done, but not the rendering
+- Cls           --- Function done, but not the rendering
 - Flip
-- Locate --- Function done, but not the rendering
+- Locate        --- Function done, but not the rendering
 - RenderWorld
-- Line --- Function done, but not the rendering
-- Rect --- Function done, but not the rendering
-- TileImage --- Function done, but not the rendering
-- DrawImage --- Function done, but not the rendering
+- Line          --- Function done, but not the rendering
+- Rect          --- Function done, but not the rendering
+- TileImage     --- Function done, but not the rendering
+- DrawImage     --- Function done, but not the rendering
 
 Image:
 - GrabImage --- I have to render the game into a texture to grab a rect from it.
@@ -97,7 +97,7 @@ Input:
 - Input --- I need a GUI text box first.
 
 Audio:
-- EmitSound --- I need entities first
+- EmitSound      --- I need entities first
 - CreateListener --- I need entities first
 
 Sprite:
@@ -110,7 +110,7 @@ Text:
 - LoadFont
 - StringWidth
 - SetFont
-- Text
+- Text --- Make sure to clone the string. Most inputs are in temp memory, and freed right away.
 
 Entity:
 - EntityType

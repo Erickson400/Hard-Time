@@ -11,7 +11,7 @@ The project has phases.
 3. Phase #3 is to refactor the code and rewrite it to be shorter and optimized for quality of life changes.
 
 ### AI Use
-Copilot and Antigravity were used to help with the first translation pass. Then a second or third manual read was done line by line by a human to confirm the code is accurate. The Accuracy column is how confident I am that the code is functionaly accurate to the original.
+Copilot and Antigravity were used to help with the first translation pass. Then a second or third manual read was done line by line by me to confirm the code is accurate. The Accuracy column is how confident I am that the code is functionaly accurate to the original.
 
 | Script name     | Last time checked | Accuracy | BB Line Count |
 |-----------------|-------------------|----------|---------------|
@@ -28,7 +28,7 @@ Copilot and Antigravity were used to help with the first translation pass. Then 
 | Anims.bb        | Feb 25, 2026      | 10/10    | 2055          |
 | Moves.bb        | Mar 16, 2026      | 10/10    | 482           |
 | AI.bb           | Mar 20, 2026      | 10/10    | 1094          |
-| Promos.bb       | Mar 16, 2026      |  8/10    | 4890          |
+| Promos.bb       | Dec 11, 2026      | 10/10    | 4890          |
 | Crimes.bb       | Apr 16, 2026      | 10/10    | 1384          |
 | Missions.bb     | Apr 13, 2026      | 10/10    | 941           |
 | Credits.bb      | Apr 16, 2026      | 10/10    | 752           |

@@ -1,22 +1,20 @@
-How the SDL_GPU rendering pipeline works
-and what the terms mean.
+How the SDL_GPU rendering pipeline works and what the terms mean:
 
-A Window is the OS window where graphics will lay. It can be moved, closed, resized, fullscreened...etc.
-The Window must be claimed by a GPU device for the GPU to render onto the Window.
+A Window is the OS window where graphics will lay. It can be moved, closed, resized, fullscreened, ...etc.
+The Window must be claimed by a GPU device for the GPU to render onto it.
 
-A GPUDevice is an abstract handler that represents the GPU Hardware and the underlying API (Vulkan, DX11, Metal).
+A GPUDevice is an abstract handler that represents the GPU Hardware and the underlying graphics API (Vulkan, DX11, Metal).
 
-GPU Driver is Vulkan, DX11, or Metal. Also knows as graphics APIs.
-
-GPUShader is a static SPIR-V compiled program that can be a vertex, fragment, or compute shaders.
+GPUShader is a static SPIR-V compiled program that can be a vertex, fragment, or compute shader.
 
 GPUBuffer is a buffer that stores vertex data, index data, uniform data, storage uniform data, or compute data.
 They must be uploaded to VRAM.
 
-GPUTexture is a texture that stores raw image data like diffuse, z-buffer, shadow mappping etc..
+GPUTexture is a texture that stores raw image data like diffuse, z-buffer, shadow mapping, ...etc.
 They must be uploaded to VRAM.
 
 GPUSampler is a set of instructions that tell the GPU how to read and filter a texture for drawing.
+Like billinear, trilliniar, mipmaps, ...etc.
 
 GPUGraphicsPipeline is like an assembly line that goes from raw buffer data, to pixels on the screen.
 They take shaders, the primitive shape, blending settings, depth testing, and other rendering properties,
